@@ -6,23 +6,20 @@
     <title> Cristóvão Oliveira </title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #1B263B;
-            --primary-text-color: #ffffff;
-            --secondary-text-color: #d1d5db;
-            --accent-color: #0095F6;
-            --font-main: 'Poppins', sans-serif;
+            /* Paleta formal: preto + azul-marinho */
+            --black: #06080F;             /* preto quase absoluto */
+            --black-soft: #0A0D15;        /* preto suave */
+            --navy-deep: #0F1E33;         /* azul-marinho profundo */
+            --navy: #1B3A5C;              /* azul-marinho */
+            --navy-light: #2B4A73;        /* azul-marinho claro (hover) */
+            --navy-border: rgba(74, 108, 160, 0.35);
 
-            /* Botões */
-            --whatsapp-color: #25D366;
-            --whatsapp-hover: #1EBE5A;
-            --whatsapp-glow: rgba(37, 211, 102, 0.35);
-
-            --curriculo-color: #38BDF8;
-            --curriculo-hover: #0EA5E9;
-            --curriculo-glow: rgba(56, 189, 248, 0.35);
+            --white: #FFFFFF;
+            --off-white: #E8ECF2;
+            --muted: #A0AEC2;
         }
 
         * {
@@ -37,132 +34,181 @@
         }
 
         body {
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            color: var(--primary-text-color);
-            font-family: var(--font-main);
+            background-color: var(--black);
+            color: var(--off-white);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-weight: 400;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100dvh;
+            position: relative;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Profundidade sutil e estática: azul-marinho emergindo do preto */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 80% 55% at 50% 0%, rgba(27, 58, 92, 0.30) 0%, transparent 60%),
+                radial-gradient(ellipse 70% 50% at 50% 100%, rgba(15, 30, 51, 0.55) 0%, transparent 60%);
         }
 
         .container {
-            max-width: 400px;
+            position: relative;
+            z-index: 1;
+            max-width: 420px;
             width: 90%;
             text-align: center;
         }
 
         header {
-            margin-bottom: 1.875rem;
+            margin-bottom: 2.25rem;
         }
 
         .profile-wrapper {
             position: relative;
             display: inline-block;
-            margin-bottom: 0.9375rem;
+            margin-bottom: 1.5rem;
         }
 
         .profile-pic {
-            width: 6.25rem;
-            height: 6.25rem;
+            width: 6.5rem;
+            height: 6.5rem;
             border-radius: 50%;
-            border: 3px solid var(--primary-text-color);
             display: block;
-            transition: transform 0.3s ease;
+            padding: 3px;
+            background: var(--black);
+            border: 1px solid var(--navy-border);
+            transition: border-color 0.3s ease;
         }
 
         .profile-pic:hover {
-            transform: scale(1.05);
+            border-color: rgba(74, 108, 160, 0.65);
         }
 
+        /* Selo de verificação formal — círculo azul-marinho com check branco */
         .verified-badge {
             position: absolute;
-            bottom: 0.125rem;
-            right: 0.125rem;
-            width: 1.875rem;
-            height: 1.875rem;
+            bottom: -0.25rem;
+            right: -0.25rem;
+            width: 1.7rem;
+            height: 1.7rem;
             display: flex;
             align-items: center;
             justify-content: center;
+            background: var(--navy);
+            color: var(--off-white);
+            border: 1.5px solid var(--navy-light);
+            border-radius: 50%;
+            box-shadow:
+                0 0 0 2px var(--black),
+                0 2px 8px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.10);
             pointer-events: none;
-            animation: floatBadge 3s ease-in-out infinite;
-            animation-delay: 0.5s;
         }
 
-        @keyframes floatBadge {
-            0%, 100% {
-                transform: translateY(0);
-                filter: drop-shadow(0 0.125rem 0.25rem rgba(0, 0, 0, 0.25));
-            }
-            50% {
-                transform: translateY(-0.25rem);
-                filter: drop-shadow(0 0.375rem 0.75rem rgba(0, 149, 246, 0.5));
-            }
+        .verified-badge svg {
+            width: 64%;
+            height: 64%;
+            display: block;
         }
 
         h1 {
-            font-size: 1.5rem;
+            font-family: 'Playfair Display', 'Times New Roman', serif;
             font-weight: 600;
-            margin-bottom: 0.75rem;
+            font-size: 1.75rem;
+            letter-spacing: 0.01em;
+            line-height: 1.25;
+            color: var(--white);
+            margin-bottom: 0.625rem;
+        }
+
+        .divider {
+            width: 48px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--navy-border), transparent);
+            margin: 0 auto;
         }
 
         .links {
             display: flex;
             flex-direction: column;
-            gap: 0.9375rem;
+            gap: 0.75rem;
         }
 
         .link-btn {
-            --btn-bg: #ffffff;
-            --btn-hover: #e2e8f0;
-            --btn-glow: rgba(0, 0, 0, 0.25);
-
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.6rem;
-            background-color: var(--btn-bg);
-            color: #ffffff;
+            gap: 0.7rem;
+            padding: 1rem 1.25rem;
+            border-radius: 0.4rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
             text-decoration: none;
-            padding: 0.9375rem;
-            border-radius: 0.5rem;
-            font-size: 1.1rem;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 0.125rem 0.3125rem rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease,
+                border-color 0.25s ease;
+            animation: fadeIn 0.5s ease both;
         }
 
-        .link-btn:hover,
+        .link-btn:nth-child(1) { animation-delay: 0.1s; }
+        .link-btn:nth-child(2) { animation-delay: 0.25s; }
+
         .link-btn:focus-visible {
-            background-color: var(--btn-hover);
-            transform: translateY(-0.1875rem);
-            box-shadow: 0 0.5rem 1.125rem var(--btn-glow);
-            outline: none;
+            outline: 2px solid var(--navy-light);
+            outline-offset: 3px;
         }
 
-        .link-btn:active {
-            transform: translateY(-0.0625rem);
-        }
-
-        /* Botão verde — WhatsApp */
+        /* CTA principal — azul-marinho sólido */
         .link-btn.whatsapp {
-            --btn-bg: var(--whatsapp-color);
-            --btn-hover: var(--whatsapp-hover);
-            --btn-glow: var(--whatsapp-glow);
+            color: var(--white);
+            background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+            border: 1px solid var(--navy-light);
+            box-shadow:
+                0 4px 14px rgba(0, 0, 0, 0.45),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
 
-        /* Botão azul claro — Currículo */
+        .link-btn.whatsapp:hover,
+        .link-btn.whatsapp:focus-visible {
+            transform: translateY(-2px);
+            background: linear-gradient(180deg, var(--navy-light) 0%, var(--navy) 100%);
+            box-shadow:
+                0 8px 22px rgba(27, 58, 92, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Ação secundária — preto com contorno azul-marinho */
         .link-btn.curriculo {
-            --btn-bg: var(--curriculo-color);
-            --btn-hover: var(--curriculo-hover);
-            --btn-glow: var(--curriculo-glow);
+            color: var(--off-white);
+            background: rgba(6, 8, 15, 0.85);
+            border: 1px solid var(--navy-border);
+        }
+
+        .link-btn.curriculo:hover,
+        .link-btn.curriculo:focus-visible {
+            transform: translateY(-2px);
+            background: rgba(15, 30, 51, 0.9);
+            border-color: rgba(74, 108, 160, 0.65);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
         }
 
         .btn-icon {
-            width: 1.2em;
-            height: 1.2em;
+            width: 1.15em;
+            height: 1.15em;
             flex-shrink: 0;
             fill: currentColor;
         }
@@ -172,122 +218,56 @@
             stroke: currentColor;
         }
 
+        .btn-arrow {
+            display: inline-block;
+            transition: transform 0.25s ease;
+            font-weight: 500;
+        }
+
+        .link-btn.curriculo:hover .btn-arrow,
+        .link-btn.curriculo:focus-visible .btn-arrow {
+            transform: translateX(3px);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
         /* Mobile pequeno (até 360px) */
         @media (max-width: 360px) {
-            html {
-                font-size: 14px;
-            }
-
-            .container {
-                width: 95%;
-            }
-
-            .profile-pic {
-                width: 5rem;
-                height: 5rem;
-            }
-
-            .verified-badge {
-                width: 1.5rem;
-                height: 1.5rem;
-            }
-
-            h1 {
-                font-size: 1.3rem;
-            }
-
-            .link-btn {
-                font-size: 1rem;
-                padding: 0.8rem;
-            }
+            html { font-size: 14px; }
+            .profile-pic { width: 5.5rem; height: 5.5rem; }
+            .verified-badge { width: 1.45rem; height: 1.45rem; bottom: -0.2rem; right: -0.2rem; }
+            h1 { font-size: 1.5rem; }
+            .link-btn { font-size: 0.9rem; padding: 0.85rem 1rem; }
         }
 
-        /* Mobile médio (361px - 480px) */
-        @media (min-width: 361px) and (max-width: 480px) {
-            .container {
-                width: 92%;
-            }
-        }
-
-        /* Tablet (768px - 1024px) */
+        /* Tablet */
         @media (min-width: 768px) {
-            .container {
-                max-width: 450px;
-            }
-
-            .profile-pic {
-                width: 7.5rem;
-                height: 7.5rem;
-            }
-
-            .verified-badge {
-                width: 2.25rem;
-                height: 2.25rem;
-            }
-
-            h1 {
-                font-size: 1.75rem;
-            }
-
-            .link-btn {
-                font-size: 1.2rem;
-                padding: 1.1rem;
-            }
+            .container { max-width: 440px; }
+            .profile-pic { width: 7.25rem; height: 7.25rem; }
+            .verified-badge { width: 1.9rem; height: 1.9rem; }
+            h1 { font-size: 2rem; }
+            .link-btn { padding: 1.05rem 1.4rem; font-size: 1rem; }
         }
 
-        /* Desktop (acima de 1024px) */
+        /* Desktop */
         @media (min-width: 1024px) {
-            .container {
-                max-width: 500px;
-            }
-
-            .profile-pic {
-                width: 8.5rem;
-                height: 8.5rem;
-            }
-
-            .verified-badge {
-                width: 2.5rem;
-                height: 2.5rem;
-            }
-
-            h1 {
-                font-size: 2rem;
-            }
-
-            .link-btn {
-                font-size: 1.3rem;
-                padding: 1.25rem;
-            }
-
-            .links {
-                gap: 1.1rem;
-            }
+            .container { max-width: 460px; }
+            .profile-pic { width: 8rem; height: 8rem; }
+            .verified-badge { width: 2.1rem; height: 2.1rem; }
+            h1 { font-size: 2.15rem; }
+            .links { gap: 0.875rem; }
+            .link-btn { padding: 1.15rem 1.5rem; font-size: 1.05rem; }
         }
 
-        /* Telas muito grandes (acima de 1440px) */
-        @media (min-width: 1440px) {
-            .container {
-                max-width: 550px;
-            }
-
-            .profile-pic {
-                width: 9.5rem;
-                height: 9.5rem;
-            }
-
-            .verified-badge {
-                width: 2.75rem;
-                height: 2.75rem;
-            }
-
-            h1 {
-                font-size: 2.25rem;
-            }
-
-            .link-btn {
-                font-size: 1.4rem;
-                padding: 1.4rem;
+        /* Acessibilidade: menos movimento */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
             }
         }
     </style>
@@ -296,35 +276,43 @@
     <div class="container">
         <header>
             <div class="profile-wrapper">
-                <img src="https://i.postimg.cc/ydW2mf13/Imagem-profissional.png" alt="Foto de Perfil" class="profile-pic">
-                <span class="verified-badge">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="30" height="30">
-                        <circle cx="12" cy="12" r="12" fill="#0095F6"/>
-                        <circle cx="12" cy="12" r="11" fill="none" stroke="#ffffff" stroke-width="2"/>
-                        <path d="M7 12.5 L10.5 16 L17 9" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <img src="https://i.postimg.cc/ydW2mf13/Imagem-profissional.png" alt="Foto de perfil de Cristóvão Oliveira" class="profile-pic">
+
+                <!-- Selo de verificação formal -->
+                <span class="verified-badge" aria-label="Perfil verificado">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M7 12.5 L10.5 16 L17 9"
+                              stroke="currentColor"
+                              stroke-width="2.6"
+                              fill="none"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"/>
                     </svg>
                 </span>
             </div>
             <h1>Cristóvão Oliveira</h1>
+            <div class="divider" aria-hidden="true"></div>
         </header>
 
         <main class="links">
-            <!-- BOTÃO VERDE — WHATSAPP -->
+            <!-- CTA principal — WhatsApp (azul-marinho) -->
             <a href="https://wa.me/5584991844875?text=Oi%2C%20Crist%C3%B3v%C3%A3o%21%20"
                class="link-btn whatsapp"
                target="_blank"
-               rel="noopener noreferrer">
+               rel="noopener noreferrer"
+               aria-label="Entrar em contato pelo WhatsApp">
                 <svg class="btn-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                 </svg>
                 WhatsApp
             </a>
 
-            <!-- BOTÃO AZUL CLARO — CURRÍCULO -->
+            <!-- Ação secundária — Currículo (preto com contorno azul-marinho) -->
             <a href="https://cristovaoolivra.github.io/curriculo/"
                class="link-btn curriculo"
                target="_blank"
-               rel="noopener noreferrer">
+               rel="noopener noreferrer"
+               aria-label="Abrir currículo em nova aba">
                 <svg class="btn-icon stroke-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-width="2" stroke-linejoin="round"/>
                     <path d="M14 2v6h6" stroke-width="2" stroke-linejoin="round"/>
@@ -332,6 +320,7 @@
                     <path d="M8 17h5" stroke-width="2" stroke-linecap="round"/>
                 </svg>
                 Meu Currículo
+                <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
         </main>
     </div>
